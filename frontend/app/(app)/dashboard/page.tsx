@@ -23,7 +23,7 @@ function Kpi({ label, value, delta, tone = "flat" }: { label: string; value: str
 }
 
 export default function DashboardPage() {
-  const { user, accessToken } = useAuth() ;
+  const { user, accessToken } = useAuth();
   const [projects, setProjects] = useState<Project[]>([]);
   const [userCount, setUserCount] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
