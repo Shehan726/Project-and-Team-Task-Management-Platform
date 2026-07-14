@@ -190,7 +190,7 @@ export default function TaskDetailPage() {
         </div>
 
         {/* RIGHT COLUMN */}
-        <div className="rounded-card border border-line bg-white p-5.5">
+        <div className="rounded-card border border-line bg-white p-5.5 pb-5 ps-5 pt-5 pr-5 ">
           <div className="flex flex-col gap-4">
             <MetaRow label="Assignee">
               {task.assignee ? (
