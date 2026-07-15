@@ -100,8 +100,8 @@ export default function TaskDetailPage() {
         {/* LEFT COLUMN */}
         <div>
           {canChangeStatus && (
-            <div className="mb-4.5 rounded-card border border-line bg-white p-5.5">
-              <h3 className="mb-3 font-display text-[14.5px] font-semibold">Update status</h3>
+            <div className="mb-4 rounded-card border border-line bg-white p-5.5">
+              <h3 className="mb-3 ps-8 pt-5 font-display text-[14.5px] font-semibold">Update status</h3>
               <div className="flex items-center">
                 {TASK_STATUS_ORDER.map((s, i) => {
                   const done = i < currentIndex;
@@ -111,17 +111,17 @@ export default function TaskDetailPage() {
                       key={s}
                       disabled={updatingStatus}
                       onClick={() => handleStatusClick(s)}
-                      className="relative flex flex-1 flex-col items-center gap-2"
+                      className="relative flex flex-1 flex-col items-center gap-2 pb-5 pt-1.5 text-center disabled:cursor-not-allowed"
                     >
                       {i > 0 && (
                         <span
-                          className={`absolute right-1/2 top-[13px] h-0.5 w-full -z-0 ${
+                          className={`absolute right-1/2 top-[13px] h-1 w-full -z-0 ${
                             i <= currentIndex ? "bg-green-600" : "bg-line"
                           }`}
                         />
                       )}
                       <span
-                        className={`z-10 flex h-6.5 w-6.5 items-center justify-center rounded-full border-2 ${
+                        className={`z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 ${
                           done
                             ? "border-green-600 bg-green-600"
                             : current
@@ -145,34 +145,34 @@ export default function TaskDetailPage() {
             </div>
           )}
 
-          <div className="mb-4.5 rounded-card border border-line bg-white p-5.5">
+          <div className="mb-4.5 ps-8 pt-5 pb-5 rounded-card border border-line bg-white p-5.5 mb-5">
             <h3 className="mb-3 font-display text-[14.5px] font-semibold">Description</h3>
             <p className="text-[13.5px] leading-relaxed text-ink">
               {task.description || <span className="text-slate-light">No description provided.</span>}
             </p>
           </div>
 
-          <div className="rounded-card border border-line bg-white p-5.5">
+          <div className="rounded-card border border-line bg-white p-5.5 ps-8 pt-5 pb-5">
             <h3 className="mb-1 font-display text-[14.5px] font-semibold">
               Comments <span className="font-normal text-slate-light">({comments.length})</span>
             </h3>
 
-            <div className="divide-y divide-line">
+            <div className="divide-y divide-line ">
               {comments.map((c) => (
-                <div key={c.id} className="flex gap-2.5 py-3.5">
+                <div key={c.id} className="flex gap-2.5 py-3.5 ">
                   <Avatar name={c.user.name} />
                   <div className="min-w-0 flex-1">
                     <div className="mb-1 flex items-baseline gap-2">
                       <b className="text-[13px] font-semibold">{c.user.name}</b>
                       <span className="font-mono text-[11px] text-slate-light">{formatDateTime(c.createdAt)}</span>
                     </div>
-                    <p className="text-[13px] leading-relaxed">{c.comment}</p>
+                    <p className="text-[13px]  leading-relaxed">{c.comment}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-3 flex gap-2.5">
+            <div className="mt-3 flex gap-2.5 pr-5">
               <Avatar name={user.name} />
               <div className="flex-1">
                 <Textarea
@@ -190,7 +190,7 @@ export default function TaskDetailPage() {
         </div>
 
         {/* RIGHT COLUMN */}
-        <div className="rounded-card border border-line bg-white p-5.5">
+        <div className="rounded-card border border-line bg-white p-5.5 pb-5 ps-5 pt-5 pr-5 ">
           <div className="flex flex-col gap-4">
             <MetaRow label="Assignee">
               {task.assignee ? (

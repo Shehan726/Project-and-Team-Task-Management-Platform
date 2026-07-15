@@ -85,7 +85,7 @@ export default function ProjectDetailPage() {
         )}
       </div>
 
-      <div className="mb-5 flex flex-wrap gap-6 rounded-xl border border-line bg-white px-4.5 py-4">
+      <div className="mb-6 flex flex-wrap gap-6 rounded-xl border border-line bg-white px-4 py-5">
         <MetaItem label="Manager"><Avatar name={project.manager.name} size="xs" /> {project.manager.name}</MetaItem>
         <MetaItem label="Start date">{formatDate(project.startDate)}</MetaItem>
         <MetaItem label="End date">{formatDate(project.endDate)}</MetaItem>

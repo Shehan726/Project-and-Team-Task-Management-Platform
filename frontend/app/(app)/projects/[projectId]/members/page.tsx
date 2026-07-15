@@ -75,7 +75,7 @@ export default function ProjectMembersPage() {
         <p className="text-[13px] text-slate">Add or remove people from {project.name}.</p>
       </div>
 
-      <div className="mb-5 rounded-card border border-line bg-white p-5.5">
+      <div className="mb-5 p-5 rounded-card border border-line bg-white p-5.5">
         <h3 className="mb-1 font-display text-[15.5px] font-semibold">Add a member</h3>
         <p className="mb-4 text-xs text-slate">Search by name or email. Only active users not already on this project will show up.</p>
 
@@ -92,7 +92,7 @@ export default function ProjectMembersPage() {
           </div>
 
           {results.length > 0 && (
-            <div className="mt-[-1px] overflow-hidden rounded-b-lg border border-t-0 border-line shadow-lg">
+            <div className="mt-[-1px]  overflow-hidden rounded-b-lg border border-t-0 border-line shadow-lg">
               {results.map((u) => (
                 <div key={u.id} className="flex items-center gap-2.5 border-b border-line bg-white px-3.5 py-2.5 last:border-0 hover:bg-gray-50">
                   <Avatar name={u.name} />
@@ -117,13 +117,13 @@ export default function ProjectMembersPage() {
       </div>
 
       <div className="rounded-card border border-line bg-white p-5.5">
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-4 p-5 flex items-center justify-between">
           <h3 className="font-display text-[15.5px] font-semibold">Current members</h3>
           <span className="font-mono text-[11px] text-slate">{project.members.length + 1} people</span>
         </div>
 
         <div className="divide-y divide-line">
-          <div className="flex items-center gap-3 py-3 first:pt-0">
+          <div className="flex p-5 items-center gap-3 py-3 first:pt-0">
             <Avatar name={project.manager.name} size="md" />
             <div className="min-w-0 flex-1">
               <b className="block text-[13.5px] font-semibold">{project.manager.name}</b>
@@ -133,7 +133,7 @@ export default function ProjectMembersPage() {
           </div>
 
           {project.members.map((m) => (
-            <div key={m.id} className="flex items-center gap-3 py-3 last:pb-0">
+            <div key={m.id} className="flex p-5  items-center gap-3 py-3 last:pb-0">
               <Avatar name={m.user.name} size="md" />
               <div className="min-w-0 flex-1">
                 <b className="block text-[13.5px] font-semibold">{m.user.name}</b>
@@ -152,9 +152,9 @@ export default function ProjectMembersPage() {
       </div>
 
       {removeTarget && (
-        <div className="fixed inset-0 z-10 flex items-center justify-center bg-black/45 p-5">
-          <div className="w-full max-w-[400px] rounded-2xl bg-white p-6.5 shadow-2xl">
-            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg border border-red-200 bg-red-50">
+        <div className="fixed  inset-0 z-10 flex items-center justify-center bg-black/45 p-5">
+          <div className="w-full p-8 max-w-[400px] rounded-2xl bg-white p-6.5 shadow-2xl">
+            <div className="mb-4  flex h-11 w-11 items-center justify-center rounded-lg border border-red-200 bg-red-50">
               <svg viewBox="0 0 24 24" className="h-5 w-5 text-red-600" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18" /><path d="M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2" /><path d="M19 6l-1 14a1 1 0 01-1 1H7a1 1 0 01-1-1L5 6" /></svg>
             </div>
             <h3 className="mb-2 font-display text-[17px] font-semibold">Remove member?</h3>
